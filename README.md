@@ -1,16 +1,43 @@
-# React + Vite
+Nama    :Fitri Kurnia Wati
+Nim     :G.231.22.0015
+Matkul  :Keamanan Data dan Blockchain
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+1. Nama Proyek
 
-Currently, two official plugins are available:
+CukaiGuard (Prototipe Sistem Anti-Pemalsuan Pita Cukai dan Validasi Silang Kemasan Rokok Berbasis Web3)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+2. Ringkasan Singkat
 
-## React Compiler
+CukaiGuard adalah aplikasi prototipe berbasis web yang memadukan validasi nomor seri/QR pita cukai dengan pencocokan fisik Kode Area KPPBC, Personalisasi Pabrik, dan Kode Emboss Bawah Bungkus yang diikat menggunakan hash kriptografi SHA-256 pada simulasi antarmuka jaringan Solana Devnet.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+3. Masalah yang Diselesaikan (Problem Statement)
 
-## Expanding the Oxlint configuration
+Peredaran rokok ilegal di Indonesia masih marak dalam empat modus pelanggaran utama (2P 2B: Polos tanpa pita cukai, Palsu menggunakan pita tiruan, Bekas mendaur ulang pita cukai bekas pakai, dan Berbeda menempelkan pita asli pada kemasan/golongan yang tidak sesuai). Verifikasi visual konvensional sulit dilakukan masyarakat awam dan rentan terhadap pemindahan pita cukai ke kemasan lain.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+4. Target Pengguna dan Role
+
+Aplikasi ini memiliki 3 peran (role) utama sesuai alur pengawasan cukai:
+
+Publik / Pedagang: Memeriksa keaslian pita cukai melalui nomor seri/QR, mencocokkan kode emboss bawah bungkus, mendeteksi pita bekas (scan counter), dan melaporkan temuan rokok ilegal secara anonim.
+
+Produsen Resmi (Pabrik Terotorisasi): Mendaftarkan batch pita cukai baru dengan mengikat nomor seri, kode area KPPBC, personalisasi pabrik, dan kode emboss kemasan menjadi hash SHA-256 serta menghasilkan QR Code siap cetak.
+
+Admin Bea Cukai (Otoritas): Melakukan whitelist atau suspend wallet produsen resmi, mencabut (revoke) status pita cukai yang terbukti ilegal, serta memantau jejak audit (Audit Trail).
+
+5. Fitur Utama (MVP)
+
+Verifikasi Keaslian & Deteksi 2P 2B: Klasifikasi otomatis status pita (Valid, Waspada Pita Bekas, Revoked/Ilegal, dan Tidak Terdaftar/Polos).
+
+Validasi Silang Emboss Kemasan: Pencocokan interaktif antara kode emboss fisik di bawah bungkus dengan hash yang tercatat.
+
+Penerbitan Batch & Generator QR Deterministik: Pembuatan bukti kriptografi SHA-256 dan QR Code unik untuk setiap batch produksi.
+
+Panel Otoritas & Audit Trail Kronologis: Manajemen izin pabrik, pencabutan pita cukai ilegal, dan pencatatan riwayat transaksi.
+
+6. Teknologi yang Digunakan
+
+Frontend: React, Vite, Tailwind CSS, Lucide Icons
+
+Kriptografi & Simulasi: Web Crypto API (SHA-256) & Simulasi Adapter Solana (src/services/solanaAdapter.js)
+
+Deployment & Kontrol Versi: GitHub & Vercel
